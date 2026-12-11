@@ -15,7 +15,7 @@ def main():
         bytes(k, encoding='ascii'): v
         for k, v in vars(args).items() if 'timeout' in k
     }
-    loop = asyncio.get_event_loop()
+    loop = asyncio.new_event_loop()
 
     listen = loop.create_datagram_endpoint(
         lambda: TFTPServerProtocol(args.host, loop, timeouts),
